@@ -23,9 +23,10 @@ begin
     sh('yarn run stylelint')
   end
 
-  desc 'Run herb against ERB files'
+  desc 'Run the herb linter, then herb analyze, against ERB files'
   task herb: :environment do
     puts 'Running ERB linter...'
+    sh('yarn herb-lint app --no-timing')
     sh('bin/herb analyze app --no-timing')
   end
 
