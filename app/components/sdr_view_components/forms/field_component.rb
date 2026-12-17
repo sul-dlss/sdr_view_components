@@ -90,6 +90,11 @@ module SdrViewComponents
         variant == :help_text_below
       end
 
+      # Subclasses may override to render the input before the label, e.g., for checkboxes.
+      def input_before_label?
+        false
+      end
+
       def show_errors?
         @show_errors
       end
