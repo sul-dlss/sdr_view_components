@@ -1,4 +1,5 @@
 <% model = SdrViewComponents::Forms::EmailFieldComponentPreview::EmailFieldPreviewModel.new(email: nil) %>
+<% model.valid? %>
 
 <%= form_with(model: model, url: '/example') do |form| %>
   <%= render SdrViewComponents::Forms::EmailFieldComponent.new(

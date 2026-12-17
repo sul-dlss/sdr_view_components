@@ -23,6 +23,8 @@ module SdrViewComponents
       def marked_required; end
       # @!endgroup
 
+      def with_additional_container_content; end
+
       def with_validation_error; end
 
       class EmailFieldPreviewModel
