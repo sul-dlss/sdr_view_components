@@ -144,6 +144,10 @@ At a minimum, each of these components must be provided wih the `form:` and `fie
 
 An `input_aria:` hash is merged with the arias the component sets itself (`aria-invalid`, `aria-required`), and its `describedby` is added to the component's error and help text ids rather than replacing them. The component's own arias take precedence, so `input_aria:` can add attributes but can't override the field's error or required state.
 
+#### Checkbox order
+
+`SdrViewComponents::Forms::CheckboxComponent` renders the label before the checkbox. Pass `input_first: true` to render the checkbox before the label instead. Bootstrap shows the checkbox to the left of the label either way, but a screen reader in browse mode reaches the checkbox and label in the order they are rendered.
+
 #### Radio button groups
 
 Use `SdrViewComponents::Forms::RadioButtonGroupComponent` for a set of radio buttons that share a field. It renders the radio buttons in a `FieldsetComponent` and renders the field's validation error once for the group, rather than under each radio button. Each radio button gets `aria-invalid` and an `aria-describedby` pointing at that error. Arguments other than `form:` and `field_name:` (`label:`, `tooltip:`, `mark_required:`, `help_text:`, etc.) are passed to the `FieldsetComponent`; arguments to `with_radio_button` are passed to `RadioButtonComponent`.
