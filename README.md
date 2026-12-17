@@ -117,6 +117,7 @@ SdrViewComponents provides a wrapper for several [ActionView::Helper::Tags](http
 
 Currently supported tags:
 - Checkbox
+- EmailField
 - File
 - RadioButton
 - TextArea
@@ -127,6 +128,7 @@ Currently supported tags:
 SdrViewComponents provides fully composed (label, help text, and validation) instances of the above components as:
 
 - SdrViewComponents::Forms::CheckboxComponent
+- SdrViewComponents::Forms::EmailFieldComponent
 - SdrViewComponents::Forms::FileComponent
 - SdrViewComponents::Forms::RadioButtonComponent
 - SdrViewComponents::Forms::TextAreaComponent
@@ -168,6 +170,7 @@ TODO:
 Each of the supported components above uses the provided "basic" components:
 
 - SdrViewComponents::Forms::BasicCheckboxComponent
+- SdrViewComponents::Forms::BasicEmailFieldComponent
 - SdrViewComponents::Forms::BasicFileComponent
 - SdrViewComponents::Forms::BasicRadioButtonComponent
 - SdrViewComponents::Forms::BasicTextAreaComponent
