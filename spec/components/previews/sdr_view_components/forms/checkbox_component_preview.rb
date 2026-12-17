@@ -15,7 +15,7 @@ module SdrViewComponents
 
       # Renders the checkbox before its label in the DOM. It looks the same, but a screen reader
       # in browse mode reaches the checkbox before its label.
-      def input_first; end
+      def checkbox_first; end
 
       # Help text can only be put below a checkbox.
       def with_help_text; end

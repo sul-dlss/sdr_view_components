@@ -91,7 +91,7 @@ module SdrViewComponents
       end
 
       # Subclasses may override to render the input before the label, e.g., for checkboxes.
-      def input_first?
+      def input_before_label?
         false
       end
 

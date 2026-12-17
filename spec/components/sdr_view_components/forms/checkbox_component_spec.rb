@@ -22,9 +22,9 @@ RSpec.describe SdrViewComponents::Forms::CheckboxComponent, type: :component do
     expect(page).to have_css('div.form-check > label.form-check-label ~ input.form-check-input[type="checkbox"]')
   end
 
-  context 'when input_first is true' do
+  context 'when checkbox_first is true' do
     it 'renders the input before the label' do
-      render_inline(described_class.new(form:, field_name:, input_first: true, label_text: 'I agree'))
+      render_inline(described_class.new(form:, field_name:, checkbox_first: true, label_text: 'I agree'))
       expect(page).to have_css('div.form-check > input.form-check-input[type="checkbox"] + label.form-check-label',
                                text: 'I agree')
       expect(page).to have_no_css('label.form-check-label ~ input')

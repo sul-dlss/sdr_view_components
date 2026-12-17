@@ -146,7 +146,7 @@ An `input_aria:` hash is merged with the arias the component sets itself (`aria-
 
 #### Checkbox order
 
-`SdrViewComponents::Forms::CheckboxComponent` renders the label before the checkbox. Pass `input_first: true` to render the checkbox before the label instead. Bootstrap shows the checkbox to the left of the label either way, but a screen reader in browse mode reaches the checkbox and label in the order they are rendered.
+`SdrViewComponents::Forms::CheckboxComponent` renders the label before the checkbox. Pass `checkbox_first: true` (not an `input_` argument, so it isn't passed to the input) to render the checkbox before the label instead. Bootstrap shows the checkbox to the left of the label either way, but a screen reader in browse mode reaches the checkbox and label in the order they are rendered.
 
 #### Radio button groups
 
