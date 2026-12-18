@@ -25,6 +25,14 @@ RSpec.describe SdrViewComponents::Forms::FieldsetComponent, type: :component do
     end
   end
 
+  context 'when marked required and given a tooltip' do
+    it 'labels the tooltip with the plain label text, without the required marker' do
+      render_inline(described_class.new(label: 'My Fieldset', mark_required: true, tooltip: 'Some help'))
+
+      expect(page).to have_css('fieldset legend a.tooltip-info[aria-label="More information for My Fieldset"]')
+    end
+  end
+
   context 'when the label is hidden' do
     it 'renders the fieldset with a hidden label' do
       render_inline(described_class.new(label: 'My Fieldset', hidden_label: true))

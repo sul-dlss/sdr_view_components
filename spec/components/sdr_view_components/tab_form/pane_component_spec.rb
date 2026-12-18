@@ -61,6 +61,16 @@ RSpec.describe SdrViewComponents::TabForm::PaneComponent, type: :component do
     end
   end
 
+  context 'when mark_required is true and a label and tooltip are provided' do
+    it 'labels the tooltip with the plain label text, without the required marker' do
+      component = described_class.new(tab_name: :details, label: 'Details', mark_required: true, tooltip: 'A tooltip')
+      component.active_tab_name = :details
+      render_inline(component) { 'Pane content' }
+
+      expect(page).to have_css('a.tooltip-info[aria-label="More information for Details"]')
+    end
+  end
+
   context 'when mark_required is true but no label is provided' do
     it 'does not render a pane header' do
       component = described_class.new(tab_name: :details, mark_required: true)
