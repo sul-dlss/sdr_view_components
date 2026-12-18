@@ -18,6 +18,21 @@ RSpec.describe SdrViewComponents::Forms::RadioButtonComponent, type: :component 
     expect(page.find('input.form-check-input[type="radio"]')).not_to be_checked
   end
 
+  it 'renders the label before the input' do
+    render_inline(described_class.new(form:, field_name:, input_value: 'value1'))
+    expect(page).to have_css('div.form-check > label.form-check-label ~ input.form-check-input[type="radio"]')
+  end
+
+  context 'when radio_first is true' do
+    it 'renders the input before the label' do
+      render_inline(described_class.new(form:, field_name:, input_value: 'value1', radio_first: true,
+                                        label_text: 'Value 1'))
+      expect(page).to have_css('div.form-check > input.form-check-input[type="radio"] + label.form-check-label',
+                               text: 'Value 1')
+      expect(page).to have_no_css('label.form-check-label ~ input')
+    end
+  end
+
   context 'when label is hidden' do
     it 'creates field with hidden label' do
       render_inline(described_class.new(form:, field_name:, input_value: nil, label_hidden: true))

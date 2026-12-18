@@ -11,6 +11,10 @@ module SdrViewComponents
       def with_disabled_label; end
       # @!endgroup
 
+      # Renders the radio button before its label in the DOM. It looks the same, but a screen reader
+      # in browse mode reaches the radio button before its label.
+      def radio_first; end
+
       # @!group Help text
       def with_help_text; end
 
