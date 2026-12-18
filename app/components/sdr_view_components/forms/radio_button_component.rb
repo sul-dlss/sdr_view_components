@@ -4,14 +4,22 @@ module SdrViewComponents
   module Forms
     # Component for form radio button field
     class RadioButtonComponent < FieldComponent
-      def initialize(**args)
+      # @param radio_first [Boolean] Whether to render the radio button before its label, rather than after it.
+      #   Bootstrap floats the radio button left either way; this changes the DOM order, and so the order
+      #   in which a screen reader in browse mode reaches the radio button and its label.
+      def initialize(radio_first: false, **args)
+        @radio_first = radio_first
         args[:container_classes] = merge_classes('form-check', args[:container_classes])
         args[:label_default_class] = 'form-check-label'
-        super
+        super(**args)
       end
 
       def input_component
         SdrViewComponents::Forms::BasicRadioButtonComponent.new(form:, field_name:, **input_args)
+      end
+
+      def input_before_label?
+        @radio_first
       end
 
       def label_field_name

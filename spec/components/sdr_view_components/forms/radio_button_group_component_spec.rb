@@ -23,6 +23,21 @@ RSpec.describe SdrViewComponents::Forms::RadioButtonGroupComponent, type: :compo
     expect(page).to have_no_css('div.invalid-feedback')
   end
 
+  context 'when radio_first is passed to a radio button' do
+    let(:component) { described_class.new(form:, field_name:, label: 'Test Group') }
+
+    before do
+      component.with_radio_button(input_value: 'value3', label_text: 'Value 3', radio_first: true)
+    end
+
+    it 'renders that radio button before its label' do
+      render_inline(component)
+      expect(page).to have_css('div.form-check > input#test_string_field_value3 + label.form-check-label',
+                               text: 'Value 3')
+      expect(page).to have_css('div.form-check > label[for="test_string_field_value1"] ~ input#test_string_field_value1')
+    end
+  end
+
   context 'when a radio button is given a block' do
     let(:component) { described_class.new(form:, field_name:, label: 'Test Group') }
 

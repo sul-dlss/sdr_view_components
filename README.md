@@ -144,9 +144,9 @@ At a minimum, each of these components must be provided wih the `form:` and `fie
 
 An `input_aria:` hash is merged with the arias the component sets itself (`aria-invalid`, `aria-required`), and its `describedby` is added to the component's error and help text ids rather than replacing them. The component's own arias take precedence, so `input_aria:` can add attributes but can't override the field's error or required state.
 
-#### Checkbox order
+#### Checkbox and radio button order
 
-`SdrViewComponents::Forms::CheckboxComponent` renders the label before the checkbox. Pass `checkbox_first: true` (not an `input_` argument, so it isn't passed to the input) to render the checkbox before the label instead. Bootstrap shows the checkbox to the left of the label either way, but a screen reader in browse mode reaches the checkbox and label in the order they are rendered.
+`SdrViewComponents::Forms::CheckboxComponent` and `SdrViewComponents::Forms::RadioButtonComponent` render the label before the input. Pass `checkbox_first: true` or `radio_first: true` respectively (not an `input_` argument, so it isn't passed to the input) to render the input before the label instead. Bootstrap shows the input to the left of the label either way, but a screen reader in browse mode reaches the input and label in the order they are rendered. For a `RadioButtonGroupComponent`, pass `radio_first: true` to each `with_radio_button`.
 
 #### Radio button groups
 
