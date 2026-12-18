@@ -22,7 +22,12 @@ module SdrViewComponents
       attr_reader :field_name, :form, :tooltip, :caption, :mark_required, :id
 
       def text
-        mark_label_required(label: @text.presence || field_name, mark_required:)
+        mark_label_required(label: plain_text, mark_required:)
+      end
+
+      # The label text without the required marker, e.g., for the tooltip's accessible name.
+      def plain_text
+        @text.presence || field_name
       end
 
       def classes

@@ -31,6 +31,11 @@ module SdrViewComponents
         mark_label_required(label: @label, mark_required:) if @label.present?
       end
 
+      # The label without the required marker, e.g., for the tooltip's accessible name.
+      def plain_label
+        @label
+      end
+
       def classes
         merge_classes('form-fieldset', @classes)
       end
